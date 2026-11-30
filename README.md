@@ -6,7 +6,7 @@
 - 用途：以静态页面展示实验室介绍、研究方向、成员与校友、论文、新闻、专利、招生及资源；内容由 Markdown 集合和 `_data/` 数据维护。仓库提供静态管理后台页面，认证和图片服务由外部 Worker 提供。
 - 仓库：[EdgeAI-2000/EdgeAI-2000.github.io](https://github.com/EdgeAI-2000/EdgeAI-2000.github.io)，后台目标分支为 `main`。
 - 自定义域名：`CNAME` 配置为 `eaislab.com`；后台站点地址为 `https://eaislab.com`。
-- `_config.yml` 的 `url` 仍为 `https://edgeai-2000.github.io`，`baseurl` 为空；维护 SEO、规范链接和站点地图时应核对这一配置与自定义域名的关系。
+- `_config.yml` 的 `url` 为 `https://eaislab.com`，`baseurl` 为空。规范链接、Open Graph 地址和站点地图使用这一地址。
 - 中文首页 `/zh/`，英文首页 `/en/`；根路径 `/` 的源码使用 HTML 跳转到英文首页，尽管全局 `lang` 为 `zh`。
 - 研究方向：多智能体协同感知、边缘大模型推理与部署、代理式人工智能。
 - 项目展示：仅论文项目页 ParaComm（`_layouts/project_paper.html`）。列表为 `/zh/project/` 与 `/en/project/`，只收录 ParaComm。中文页 `/zh/project/paracomm/`，英文页 `/en/project/paracomm/`，根路径 `/project/paracomm/` 跳转到英文页。演示视频为 `https://files.eaislab.com/projects/paracomm/demo.mp4`，封面为 `https://files.eaislab.com/projects/paracomm/demo-poster.jpg`。
@@ -197,7 +197,7 @@ permalink: /en/news/2026-10-13-example-news/
 
 - 发布源是仓库根目录的 Jekyll 源码：`_config.yml`、各内容集合、`zh/`、`en/` 和 `assets/`。`admin/config.yml` 将内容发布目标设为 `main`；`docs/admin-setup.md` 描述更新 `main` 后等待 GitHub Pages 部署。不要把 `_site/` 当作日常内容源。
 - 部署前在仓库 **Settings → Pages** 核对发布方式、分支和目录；若使用分支源码构建，应与 `main` 的根目录配置一致。本仓库仅包含 Scholar 同步 workflow，没有自定义 Pages 构建/部署 workflow；文件本身不能证明 Pages 后台当前设置或线上部署状态。
-- 自定义域名文件 `CNAME` 内容为 `eaislab.com`，后台 `site_url` / `display_url` 也使用此域名；但 `_config.yml` 的 `url` 为 `https://edgeai-2000.github.io`。上线前核对 Pages 域名、DNS、HTTPS 与生成页面的规范链接/站点地图，不应把配置文件视为域名已经生效的证明。
+- 自定义域名文件 `CNAME` 内容为 `eaislab.com`，后台 `site_url` / `display_url` 与 `_config.yml` 的 `url` 均为 `https://eaislab.com`。上线前仍应核对 Pages 域名、DNS、HTTPS 与生成页面的规范链接/站点地图，不应把配置文件视为线上已经生效的证明。
 - 常规发布：本地检查 Markdown/YAML 和构建输出 → 审核源码差异 → 合并内容到 `main`（或通过 Decap 发布）→ 检查 GitHub Pages 构建/部署结果 → 在目标域名核对中英文页面。Scholar workflow 的成功只证明其同步步骤完成，不单独证明网站已经重新部署。
 - Jekyll 的 `exclude` 当前排除 `README.md`、`node_modules`、`vendor`、`scripts`、`workers`、`tests`、`docs`；图片 Worker 不由 GitHub Pages 部署，独立部署说明见 `docs/admin-setup.md`。OAuth 和成员资料服务也需独立验证。
 
