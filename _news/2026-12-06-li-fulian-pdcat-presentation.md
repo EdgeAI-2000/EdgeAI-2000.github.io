@@ -16,7 +16,7 @@ content_en: |
 
   ![Fulian Li presenting at PDCAT 2026](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/li-fulian-presentation.jpg){: .news-photo}
 
-  *Fulian Li giving the oral presentation in Session E1 at PDCAT 2026.*
+  *Fulian Li giving the oral presentation at PDCAT 2026; the screen shows “Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration,” with the Southwest Jiaotong University mark at the top right*
   {: .news-caption}
 
   The paper presented is titled *Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration*, co-authored by Fulian Li, [Penglin Dai](/en/people/dai-penglin/) (Southwest Jiaotong University), [Xincao Xu](/en/people/xu-xincao/) (University of Electronic Science and Technology of China), Huanlai Xing, and Rong Qu.
@@ -25,38 +25,38 @@ content_en: |
 
   ![Research background during the talk](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/li-fulian-background.jpg){: .news-photo}
 
-  *The talk reviews personalized federated learning combined with Mixture-of-Experts.*
+  *The Background slide covers federated learning, personalized federated learning, and Mixture-of-Experts*
   {: .news-caption}
 
   She then presented the proposed coordination framework: on the server side, reserved data are used to pretrain a global expert pool and a gating network, which are dynamically updated with a correlation matrix; on the client side, local routing and sub-experts carry out training and upload parameters, enabling bidirectional exchange between globally shared knowledge and locally personalized knowledge.
 
   ![Overview of the coordination framework](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/li-fulian-overview.jpg){: .news-photo}
 
-  *The proposed framework: a server-side global expert pool, client-side local training, and bidirectional knowledge exchange.*
+  *Overview of the Framework: a server-side global expert pool with client-side local models and bidirectional knowledge exchange*
   {: .news-caption}
 
   This year's conference was jointly organized by Hunan University, Hunan Normal University, Changsha University of Science & Technology, Hunan University of Science and Technology, University of South China, and the Hunan Computer Federation. Session E1 was co-chaired by Zhengwei Qi of Shanghai Jiao Tong University and Zheyi Chen of Fuzhou University.
 
   ![PDCAT 2026 conference screen](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/session-e1-screen.jpg){: .news-photo}
 
-  *Conference screen listing this year's organizers.*
+  *PDCAT 2026 Session E1 hall screen with organizers and the afternoon session slot*
   {: .news-caption}
 
   Outside the sessions, Fulian Li also visited Orange Isle, Yuelu Mountain, and the Hunan University campus, experiencing Changsha's historical and cultural heritage and its academic atmosphere.
 
   ![Orange Isle](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/orange-isle.jpg){: .news-photo}
 
-  *Orange Isle in Changsha.*
+  *Orange Isle: the “恰同学少年” wall, the Youth Mao Zedong statue, and the Qinyuanchun · Changsha inscription*
   {: .news-caption}
 
   ![Orange Isle at night](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/orange-isle-night.jpg){: .news-photo}
 
-  *Orange Isle at night.*
+  *The Youth Mao Zedong statue on Orange Isle at night*
   {: .news-caption}
 
   ![Yuelu Mountain and Hunan University](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/yuelu-hnu.jpg){: .news-photo}
 
-  *Yuelu Mountain and the Hunan University campus.*
+  *Yuelu Mountain gate and the Hunan University campus*
   {: .news-caption}
 
 ---
@@ -65,7 +65,7 @@ content_en: |
 
 ![李富连在 PDCAT 2026 作口头报告](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/li-fulian-presentation.jpg){: .news-photo}
 
-*李富连在 PDCAT 2026 Session E1 作口头报告。*
+*李富连在 PDCAT 2026 会场作口头报告，屏幕题目为 Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration，右上角有西南交通大学标识*
 {: .news-caption}
 
 本次报告的论文题为 *Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration*，由[李富连](/people/li-fulian/)、[戴朋林](/people/dai-penglin/)（西南交通大学）、[许新操](/people/xu-xincao/)（电子科技大学）以及 Huanlai Xing、Rong Qu 共同完成。
@@ -74,36 +74,36 @@ content_en: |
 
 ![报告中的研究背景](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/li-fulian-background.jpg){: .news-photo}
 
-*报告梳理个性化联邦学习与混合专家（MoE）结合的研究背景。*
+*Background 页依次介绍联邦学习、个性化联邦学习与混合专家（MoE）*
 {: .news-caption}
 
 随后，她重点介绍了所提出的协同框架：服务端利用预留数据预训练全局专家池与门控网络，并结合相关性矩阵进行动态更新；客户端侧则通过本地路由与子专家开展训练并回传参数，从而实现全局共享知识与本地个性化知识的双向交互。
 
 ![协同框架概览](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/li-fulian-overview.jpg){: .news-photo}
 
-*所提出的协同框架：服务端全局专家池与客户端本地训练，以及双向知识交互。*
+*Overview of the Framework：服务端全局专家池与客户端本地模型，以及两边的双向知识交换*
 {: .news-caption}
 
 本届会议由湖南大学、湖南师范大学、长沙理工大学、湖南科技大学、南华大学及湖南省计算机学会等单位联合举办。Session E1 场次由上海交通大学戚正伟与福州大学陈哲毅共同主持。
 
 ![PDCAT 2026 会场屏幕](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/session-e1-screen.jpg){: .news-photo}
 
-*会场屏幕上的会议主办单位信息。*
+*PDCAT 2026 Session E1 会场屏幕：主办单位与下午场次信息*
 {: .news-caption}
 
 会议之余，李富连还前往橘子洲、岳麓山及湖南大学校园参观，感受长沙的历史人文底蕴与高校学术氛围。
 
 ![橘子洲](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/orange-isle.jpg){: .news-photo}
 
-*橘子洲。*
+*橘子洲：「恰同学少年」题刻、青年毛泽东雕像与《沁园春·长沙》碑刻*
 {: .news-caption}
 
 ![橘子洲夜景](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/orange-isle-night.jpg){: .news-photo}
 
-*橘子洲夜景。*
+*橘子洲青年毛泽东雕像夜景*
 {: .news-caption}
 
 ![岳麓山与湖南大学](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/yuelu-hnu.jpg){: .news-photo}
 
-*岳麓山与湖南大学校园。*
+*岳麓山入口与湖南大学校园*
 {: .news-caption}
