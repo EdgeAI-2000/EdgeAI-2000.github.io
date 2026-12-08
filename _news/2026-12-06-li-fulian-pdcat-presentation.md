@@ -16,7 +16,7 @@ content_en: |
 
   ![Fulian Li presenting at PDCAT 2026](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/li-fulian-presentation.jpg){: .news-photo}
 
-  *Fulian Li giving the oral presentation at PDCAT 2026; the screen shows “Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration,” with the Southwest Jiaotong University mark at the top right*
+  *Fulian Li giving the oral presentation at PDCAT 2026; the screen shows “Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration”*
   {: .news-caption}
 
   The paper presented is titled *Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration*, co-authored by Fulian Li, [Penglin Dai](/en/people/dai-penglin/) (Southwest Jiaotong University), [Xincao Xu](/en/people/xu-xincao/) (University of Electronic Science and Technology of China), Huanlai Xing, and Rong Qu.
@@ -59,13 +59,19 @@ content_en: |
   *Yuelu Mountain gate and the Hunan University campus*
   {: .news-caption}
 
+  - **Presenter:** [Fulian Li](/en/people/li-fulian/)
+  - **Talk:** Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration
+  - **Authors:** Fulian Li and [Penglin Dai](/en/people/dai-penglin/) (Southwest Jiaotong University); [Xincao Xu](/en/people/xu-xincao/) (University of Electronic Science and Technology of China); Huanlai Xing; Rong Qu
+  - **Event:** PDCAT 2026 · Session E1 (5F Baihe Hall)
+  - **When and where:** December 4–6, 2026; oral presentation December 6, 14:15–14:25; Changsha, China
+
 ---
 
 2026 年 12 月 4 日至 6 日，第 27 届并行与分布式计算、应用与技术国际会议（PDCAT 2026）在湖南长沙举行。12 月 6 日下午，实验室成员、西南交通大学计算机科学与技术专业硕士研究生[李富连](/people/li-fulian/)参会，并在 Session E1（Performance Analysis, Model Serving and Agent Workflows）作口头报告。
 
 ![李富连在 PDCAT 2026 作口头报告](/assets/images/news/2026-12-06-li-fulian-pdcat-presentation/li-fulian-presentation.jpg){: .news-photo}
 
-*李富连在 PDCAT 2026 会场作口头报告，屏幕题目为 Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration，右上角有西南交通大学标识*
+*李富连在 PDCAT 2026 会场作口头报告，屏幕题目为 Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration*
 {: .news-caption}
 
 本次报告的论文题为 *Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration*，由[李富连](/people/li-fulian/)、[戴朋林](/people/dai-penglin/)（西南交通大学）、[许新操](/people/xu-xincao/)（电子科技大学）以及 Huanlai Xing、Rong Qu 共同完成。
@@ -107,3 +113,9 @@ content_en: |
 
 *岳麓山入口与湖南大学校园*
 {: .news-caption}
+
+- **报告人：**[李富连](/people/li-fulian/)
+- **题目：**Federated Mixture-of-Experts Coordination for Global and Personalized Knowledge Integration
+- **作者：**李富连、[戴朋林](/people/dai-penglin/)（西南交通大学）；[许新操](/people/xu-xincao/)（电子科技大学）；Huanlai Xing；Rong Qu
+- **会议 / 分会场：**PDCAT 2026 · Session E1（五楼百合厅）
+- **时间地点：**2026 年 12 月 4–6 日；报告 12 月 6 日 14:15–14:25；长沙
