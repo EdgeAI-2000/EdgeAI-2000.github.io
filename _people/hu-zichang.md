@@ -10,7 +10,7 @@ research_areas:
 - 具身智能
 email: hzchbc@outlook.com
 period: 2026级
-github: https://github.com/langlman
+github: https://github.com/langIman
 name_en: Zichang Hu
 research_areas_en:
 - Embodied Intelligence
