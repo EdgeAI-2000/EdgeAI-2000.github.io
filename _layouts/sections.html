@@ -14,10 +14,10 @@ layout: default
   {% if page.reverse %}{% assign items = items | reverse %}{% endif %}
 {% endif %}
 
-<div class="features">
+<div class="features{% if page.collection == 'projects' %} project-list{% endif %}">
   {% for it in items %}
     {% assign parity = forloop.index0 | modulo: 2 %}
-    <section class="feature-section {% if parity == 1 %}alt{% endif %}">
+    <section class="feature-section{% if page.collection == 'projects' %} project-list-card{% endif %}{% if parity == 1 %} alt{% endif %}">
       <div class="container feature-inner">
         <div class="media project-list-media">
           {% if forloop.first %}{% assign cover_priority = 'eager' %}{% else %}{% assign cover_priority = 'lazy' %}{% endif %}
