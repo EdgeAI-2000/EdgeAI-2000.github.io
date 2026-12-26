@@ -264,31 +264,33 @@ layout: default
       </section>
     {% endif %}
 
-    <section class="paper-block paper-video-block" id="paper-demo" aria-labelledby="paper-demo-title">
-      <h2 id="paper-demo-title">{{ video_heading }}</h2>
-      {% if demo_lead %}<p class="paper-lead">{{ demo_lead | escape }}</p>{% endif %}
-      {% if demo_kind == 'file' %}
-        {% if demo contains '://' %}
-          {% assign demo_src = demo %}
+    {% if demo != '' or demo_lead or demo_caption or project.show_demo %}
+      <section class="paper-block paper-video-block" id="paper-demo" aria-labelledby="paper-demo-title">
+        <h2 id="paper-demo-title">{{ video_heading }}</h2>
+        {% if demo_lead %}<p class="paper-lead">{{ demo_lead | escape }}</p>{% endif %}
+        {% if demo_kind == 'file' %}
+          {% if demo contains '://' %}
+            {% assign demo_src = demo %}
+          {% else %}
+            {% assign demo_src = demo | relative_url %}
+          {% endif %}
+          {% assign poster = project.demo_poster | default: '' | strip %}
+          {% if poster contains '://' %}
+            {% assign poster_src = poster %}
+          {% elsif poster != '' %}
+            {% assign poster_src = poster | relative_url %}
+          {% endif %}
+          <video class="paper-video" controls playsinline preload="metadata" src="{{ demo_src | escape }}"{% if poster != '' %} poster="{{ poster_src | escape }}"{% endif %}>
+            {% if lang == 'en' %}Your browser cannot play this demo video.{% else %}当前浏览器无法播放该演示视频。{% endif %}
+          </video>
+        {% elsif demo_kind == 'link' %}
+          <p class="paper-caption"><a class="btn" href="{{ demo }}" target="_blank" rel="noopener noreferrer">{% if lang == 'en' %}Open video{% else %}打开视频{% endif %}</a></p>
         {% else %}
-          {% assign demo_src = demo | relative_url %}
+          <p class="paper-caption">{% if lang == 'en' %}A walkthrough of this project will appear here.{% else %}项目演示将显示在这里。{% endif %}</p>
         {% endif %}
-        {% assign poster = project.demo_poster | default: '' | strip %}
-        {% if poster contains '://' %}
-          {% assign poster_src = poster %}
-        {% elsif poster != '' %}
-          {% assign poster_src = poster | relative_url %}
-        {% endif %}
-        <video class="paper-video" controls playsinline preload="metadata" src="{{ demo_src | escape }}"{% if poster != '' %} poster="{{ poster_src | escape }}"{% endif %}>
-          {% if lang == 'en' %}Your browser cannot play this demo video.{% else %}当前浏览器无法播放该演示视频。{% endif %}
-        </video>
-      {% elsif demo_kind == 'link' %}
-        <p class="paper-caption"><a class="btn" href="{{ demo }}" target="_blank" rel="noopener noreferrer">{% if lang == 'en' %}Open video{% else %}打开视频{% endif %}</a></p>
-      {% else %}
-        <p class="paper-caption">{% if lang == 'en' %}A walkthrough of this project will appear here.{% else %}项目演示将显示在这里。{% endif %}</p>
-      {% endif %}
-      {% if demo_caption %}<p class="paper-caption">{{ demo_caption | escape }}</p>{% endif %}
-    </section>
+        {% if demo_caption %}<p class="paper-caption">{{ demo_caption | escape }}</p>{% endif %}
+      </section>
+    {% endif %}
 
     {% if project.figure_concept %}
       {% if lang == 'en' %}
