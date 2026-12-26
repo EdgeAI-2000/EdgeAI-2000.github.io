@@ -193,9 +193,30 @@ section .section-title { font-size: 22px; margin: 0 0 12px; }
 
 .features { display: grid; gap: 28px; }
 .feature-section { background: var(--bg); }
-.feature-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center; padding: 12px 0; }
-.feature-section.alt .feature-inner { grid-template-columns: 1fr 1.2fr; }
-.feature-section .media img { width: 100%; border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow); display: block; }
+.feature-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 12px 0;
+}
+.feature-section.alt .feature-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.feature-section .media {
+  align-self: start;
+  min-width: 0;
+  height: max-content;
+}
+.feature-section .media img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: block;
+}
 .feature-section .content h2 { margin: 0 0 8px; font-size: 28px; }
 .lead { color: var(--fg); font-size: 16px; }
 .metrics { display: flex; gap: 10px; margin-top: 10px; }

@@ -19,7 +19,7 @@ layout: default
     {% assign parity = forloop.index0 | modulo: 2 %}
     <section class="feature-section {% if parity == 1 %}alt{% endif %}">
       <div class="container feature-inner">
-        <div class="media">
+        <div class="media project-list-media">
           {% if forloop.first %}{% assign cover_priority = 'eager' %}{% else %}{% assign cover_priority = 'lazy' %}{% endif %}
           {% assign cover_raw = it.cover | default: '/assets/images/placeholders/card-16x9.svg' %}
           {% include list-cover.html src=cover_raw alt="" priority=cover_priority width=it.cover_width height=it.cover_height %}
@@ -86,4 +86,4 @@ layout: default
       </div>
     </section>
   {% endfor %}
-</div> 
+</div>
