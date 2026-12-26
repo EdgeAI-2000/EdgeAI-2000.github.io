@@ -146,7 +146,7 @@ layout: default
     <h2>{% if page.lang == 'en' %}Featured Projects{% else %}重点项目{% endif %}</h2>
     <a class="link" href="{{ lp | append: '/project/' | relative_url }}">{% if page.lang == 'en' %}View all{% else %}查看全部{% endif %}</a>
   </div>
-  <div class="hscroll-wrap one">
+  <div class="hscroll-wrap one projects-featured">
     <div class="hscroll one" id="projects-hs">
       {% assign shown_projects = featured_projects | slice: 0, 12 %}
       {% for project in shown_projects %}

@@ -545,8 +545,8 @@ img[src*="/images/research/"] {
 .feature-section .content h2 a:hover { color: var(--primary); }
 
 /* Paper project pages: centered landing, open sections, no card wall. */
-.paper-project { margin: 8px auto 64px; min-width: 0; max-width: 100%; }
-.paper-hero { padding: 8px 0 0; text-align: center; }
+.paper-project { margin: 12px auto 72px; min-width: 0; width: 100%; max-width: 1040px; }
+.paper-hero { padding: 12px 0 0; text-align: center; }
 .paper-kicker {
   margin: 0 auto 12px;
   max-width: 36em;
@@ -573,6 +573,15 @@ img[src*="/images/research/"] {
   font-size: 16px;
   font-weight: 500;
   line-height: 1.45;
+}
+.paper-tagline {
+  width: 100%;
+  max-width: 720px;
+  margin: 14px auto 0;
+  color: var(--heading);
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: balance;
 }
 .paper-authors { margin: 10px 0 0; font-size: 17px; line-height: 1.7; }
 .paper-authors a { color: var(--heading); font-weight: 700; }
@@ -699,9 +708,42 @@ img[src*="/images/research/"] {
 .paper-badge:hover .paper-badge-label { color: var(--primary); }
 .paper-badge:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .paper-results { display: grid; gap: 36px; margin-top: 4px; }
-.paper-results .paper-figure-block { margin: 0; }
+.paper-results .paper-figure-block { margin: 0 auto; }
 .paper-block { margin-top: 56px; padding: 0; border: 0; background: transparent; box-shadow: none; scroll-margin-top: 72px; }
 #abstract { margin-top: 28px; }
+.paper-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+  margin: 28px auto 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.paper-nav a {
+  padding: 4px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.paper-nav a:hover,
+.paper-nav a:focus-visible {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--primary);
+}
+.paper-block#abstract .paper-prose,
+.paper-block#concept .paper-prose,
+.paper-block#method .paper-prose,
+.paper-block#results > .paper-lead {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
 .paper-block h2 { margin: 0 0 18px; font-size: 28px; font-weight: 750; text-align: center; }
 .paper-block h2::after { content: none; }
 .paper-video-block { margin-top: 28px; }
@@ -721,9 +763,12 @@ img[src*="/images/research/"] {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
+  max-width: 1000px;
+  margin: 0 auto;
   border: 0;
-  border-radius: 0;
+  border-radius: 12px;
   background: transparent;
+  background-color: #0b1c2c;
   box-shadow: none;
 }
 .paper-caption {
@@ -736,16 +781,24 @@ img[src*="/images/research/"] {
 }
 .paper-prose { width: 100%; max-width: none; margin: 0; }
 .paper-prose p { margin: 0; font-size: 17px; line-height: 1.75; }
-.paper-figure-block { width: 100%; max-width: none; margin: 16px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.paper-figure-block { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1000px; margin: 20px auto 0; padding: 0; border: 0; background: none; box-shadow: none; }
 .paper-figure {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+}
+.paper-figure-block > .paper-figure {
+  width: auto;
+  max-width: 100%;
+  height: auto;
 }
 .paper-figure-block figcaption {
   width: 100%;
@@ -756,7 +809,7 @@ img[src*="/images/research/"] {
   line-height: 1.65;
 }
 .paper-figure-block .paper-lead { margin: 0 0 10px; }
-.paper-figure-block > figcaption.paper-caption { margin: 0 0 12px; }
+.paper-figure-block > figcaption.paper-caption { margin: 12px 0 0; }
 .paper-table-block { width: 100%; max-width: none; margin: 8px 0 28px; padding: 0; border: 0; background: none; box-shadow: none; }
 .paper-table-block .paper-caption { margin: 0 0 12px; }
 .paper-table-scroll {
@@ -852,13 +905,15 @@ img[src*="/images/research/"] {
 .paper-bibtex-bar .btn.secondary:hover { background: var(--surface); color: var(--heading); }
 .paper-bibtex {
   width: fit-content;
+  width: min(100%, 900px);
   max-width: 100%;
   margin: 0 auto;
-  padding: 0;
+  padding: 16px;
   overflow: auto;
   border: 0;
-  border-radius: 0;
+  border-radius: 12px;
   background: transparent;
+  background-color: var(--surface);
   color: var(--heading);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 12px;
@@ -866,11 +921,37 @@ img[src*="/images/research/"] {
   white-space: pre;
   text-align: left;
   box-shadow: none;
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 .paper-copy-status { min-height: 1.2em; max-width: none; margin: 8px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
 .paper-back { margin: 64px 0 0; text-align: center; }
+
+/* Keep multiple featured projects visible on wide screens. On small screens
+   the same cards retain the site's horizontal scrolling interaction. */
+.projects-featured .hscroll.one {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+  overflow: visible;
+}
+.projects-featured .hcard {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  flex: none;
+}
+.projects-featured .dots { display: none; }
+.project-card .cover {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #fff;
+}
 @media (max-width: 700px) {
+  .paper-project { margin-bottom: 48px; }
   .paper-hero { padding-top: 8px; }
+  .paper-tagline { font-size: 16px; }
+  .paper-nav { margin-top: 20px; }
   .paper-project h1 { font-size: 30px; }
   .paper-subtitle { font-size: 15px; }
   .paper-stats { gap: 8px 10px; max-width: none; }
@@ -895,6 +976,19 @@ img[src*="/images/research/"] {
     width: 100%;
     padding: 10px 12px 11px;
   }
+  .paper-figure-block { margin-top: 16px; }
+  .paper-figure-block > .paper-figure { width: 100%; }
+  .paper-bibtex { padding: 12px; font-size: 11px; }
+  .projects-featured .hscroll.one {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+  }
+  .projects-featured .hcard {
+    flex: 0 0 min(88vw, 520px);
+    max-width: 520px;
+  }
+  .projects-featured .dots { display: flex; }
 }
 @media (max-width: 360px) {
   .paper-actions { gap: 8px; }

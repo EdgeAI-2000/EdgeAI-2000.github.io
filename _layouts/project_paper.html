@@ -18,6 +18,11 @@ layout: default
     <p>{% if lang == 'en' %}This project page could not be found.{% else %}未找到该项目页面。{% endif %}</p>
   {% else %}
     {% assign paper_title = project.paper_title | default: project.title_en | default: project.title %}
+    {% if lang == 'en' %}
+      {% assign hero_tagline = project.hero_tagline_en | default: project.hero_tagline %}
+    {% else %}
+      {% assign hero_tagline = project.hero_tagline_zh | default: project.hero_tagline_en | default: project.hero_tagline %}
+    {% endif %}
     {% assign demo = project.demo_video | default: '' | strip %}
     {% assign demo_kind = '' %}
     {% if demo != '' %}
@@ -32,6 +37,7 @@ layout: default
       {% assign demo_lead = project.demo_lead_en | default: project.demo_lead %}
       {% assign demo_caption = project.demo_caption_en | default: project.demo_caption %}
       {% assign video_heading = 'Video' %}
+      {% if project.demo_heading_en %}{% assign video_heading = project.demo_heading_en %}{% endif %}
       {% assign concept_heading = 'Concept' %}
       {% assign abstract = project.abstract_en | default: project.abstract_zh %}
       {% assign method = project.method_en | default: project.method_zh %}
@@ -50,10 +56,17 @@ layout: default
       {% assign video_label = 'Video' %}
       {% assign page_label = 'Project Page' %}
       {% assign corresponding_label = 'Corresponding author' %}
+      {% assign nav_label = 'On this page' %}
+      {% assign nav_abstract = 'Abstract' %}
+      {% assign nav_concept = 'Concept' %}
+      {% assign nav_method = 'Method' %}
+      {% assign nav_results = 'Results' %}
+      {% assign nav_bibtex = 'BibTeX' %}
     {% else %}
       {% assign demo_lead = project.demo_lead_zh | default: project.demo_lead_en %}
       {% assign demo_caption = project.demo_caption_zh | default: project.demo_caption_en %}
       {% assign video_heading = '演示' %}
+      {% if project.demo_heading_zh %}{% assign video_heading = project.demo_heading_zh %}{% endif %}
       {% assign concept_heading = '概念' %}
       {% assign abstract = project.abstract_zh | default: project.abstract_en %}
       {% assign method = project.method_zh | default: project.method_en %}
@@ -72,6 +85,12 @@ layout: default
       {% assign video_label = '视频' %}
       {% assign page_label = '项目主页' %}
       {% assign corresponding_label = '通讯作者' %}
+      {% assign nav_label = '本页导航' %}
+      {% assign nav_abstract = '摘要' %}
+      {% assign nav_concept = '概念' %}
+      {% assign nav_method = '方法' %}
+      {% assign nav_results = '结果' %}
+      {% assign nav_bibtex = 'BibTeX' %}
     {% endif %}
 
     <header class="paper-hero">
@@ -82,6 +101,7 @@ layout: default
         <h1>{{ project.paper_title_zh | default: paper_title | escape }}</h1>
         <p class="paper-subtitle">{{ paper_title | escape }}</p>
       {% endif %}
+      {% if hero_tagline %}<p class="paper-tagline">{{ hero_tagline | escape }}</p>{% endif %}
 
       {% if project.authors %}
         <p class="paper-authors">
@@ -257,6 +277,14 @@ layout: default
       </div>
     </header>
 
+    <nav class="paper-nav" aria-label="{{ nav_label | escape }}">
+      {% if abstract %}<a href="#abstract">{{ nav_abstract }}</a>{% endif %}
+      {% if project.figure_concept %}<a href="#concept">{{ nav_concept }}</a>{% endif %}
+      {% if method or project.figure_method %}<a href="#method">{{ nav_method }}</a>{% endif %}
+      {% if project.figure_results or project.results_table %}<a href="#results">{{ nav_results }}</a>{% endif %}
+      {% if project.bibtex %}<a href="#bibtex">{{ nav_bibtex }}</a>{% endif %}
+    </nav>
+
     {% if abstract %}
       <section class="paper-block" id="abstract">
         <h2>{{ abstract_heading }}</h2>
@@ -307,7 +335,7 @@ layout: default
         {% if concept_body %}<div class="paper-prose"><p>{{ concept_body | escape }}</p></div>{% endif %}
         <figure class="paper-figure-block">
           {% include asset-src.html src=project.figure_concept %}
-          {% include img.html src=asset_src class="paper-figure" alt=concept_alt width=project.figure_concept_width height=project.figure_concept_height priority="lazy" %}
+          {% include img.html src=asset_src class="paper-figure" alt=concept_alt priority="lazy" %}
           {% if concept_caption %}<figcaption>{{ concept_caption | escape }}</figcaption>{% endif %}
         </figure>
       </section>
@@ -320,7 +348,7 @@ layout: default
         {% if project.figure_method %}
           <figure class="paper-figure-block">
             {% include asset-src.html src=project.figure_method %}
-            {% include img.html src=asset_src class="paper-figure" alt=method_alt width=project.figure_method_width height=project.figure_method_height priority="lazy" %}
+            {% include img.html src=asset_src class="paper-figure" alt=method_alt priority="lazy" %}
             {% if method_caption %}<figcaption>{{ method_caption | escape }}</figcaption>{% endif %}
           </figure>
         {% endif %}
@@ -351,9 +379,9 @@ layout: default
             {% endif %}
             <figure class="paper-figure-block">
               {% if fig_lead %}<p class="paper-lead">{{ fig_lead | escape }}</p>{% endif %}
-              {% if fig_caption %}<figcaption class="paper-caption">{{ fig_caption | escape }}</figcaption>{% endif %}
               {% include asset-src.html src=fig.src %}
-              {% include img.html src=asset_src class="paper-figure" alt=fig_alt width=fig.width height=fig.height priority="lazy" %}
+              {% include img.html src=asset_src class="paper-figure" alt=fig_alt priority="lazy" %}
+              {% if fig_caption %}<figcaption class="paper-caption">{{ fig_caption | escape }}</figcaption>{% endif %}
             </figure>
           {% endfor %}
         </div>

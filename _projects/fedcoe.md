@@ -9,7 +9,7 @@ short_name: FedCoE
 paper_title: "FedCoE: Bridging Generalization and Personalization via Federated Coordinated Dual-level MoEs"
 paper_title_zh: "FedCoE：通过联邦协同双层混合专家连接泛化与个性化"
 date: 2026-12-20
-status: accepted
+status: active
 year: 2026
 venue: "IEEE Transactions on Mobile Computing (TMC 2026, CCF-A)"
 authors:
@@ -29,8 +29,9 @@ authors:
 affiliations_zh: "西南交通大学计算机与人工智能学院；电子科技大学（深圳）高等研究院；东北大学计算机科学与工程学院"
 affiliations_en: "School of Computing and Artificial Intelligence, Southwest Jiaotong University; Shenzhen Institute for Advanced Study, University of Electronic Science and Technology of China; School of Computer Science and Engineering, Northeastern University"
 pdf: /assets/resources/fedcoe/FedCoE.pdf
-paper: /assets/resources/fedcoe/FedCoE.pdf
-code: /assets/resources/fedcoe/FedCoE-source.zip
+paper: https://arxiv.org/abs/2605.21264
+code: https://github.com/EdgeAI-2000/FedCoE
+arxiv: https://arxiv.org/abs/2605.21264
 badges:
   - key: paper
     label_en: Paper PDF
@@ -49,10 +50,10 @@ badges:
     detail_en: Download
     detail_zh: 下载
   - key: code
-    label_en: Source
-    label_zh: 源码
-    detail_en: ZIP archive
-    detail_zh: ZIP 压缩包
+    label_en: Code
+    label_zh: 代码
+    detail_en: GitHub
+    detail_zh: GitHub
 key_results:
   - value: "85.47%"
     label_zh: "全局准确率"
@@ -71,6 +72,8 @@ key_results:
     detail_en: "CIFAR-10, without fine-tuning"
 summary_zh: "FedCoE 是一个联邦协同双层混合专家框架。共享门控网络建立客户端与专家之间的统一路由参照，相关性驱动的双向聚合同时维护全局专家和个性化客户端模型，并为新客户端提供无需微调的冷启动初始化。"
 summary_en: "FedCoE is a federated coordinated dual-level mixture-of-experts framework. A shared gating network provides a consistent routing reference, correlation-driven bidirectional aggregation maintains global experts and personalized client models, and an adaptive initializer gives new clients a zero-shot start without local fine-tuning."
+hero_tagline_zh: "以共享门控协调全局专家，在非 IID 联邦学习中兼顾泛化、个性化与冷启动。"
+hero_tagline_en: "A shared gate coordinates global experts for generalization, personalization, and cold start under non-IID federated learning."
 themes:
   - 联邦学习
   - 个性化学习
@@ -101,6 +104,14 @@ concept_zh: "传统 FedAvg 在非 IID 数据上平均参数，容易产生客户
 concept_en: "FedAvg averages parameters under non-IID data and suffers client drift. Personalized federated learning adapts to local data but can weaken global generalization and give new clients a poor initialization. FedCoE separates a server-side global expert level from a client-side personalized level. The shared gate supplies a common expert-selection signal, and the correlation matrix combines routing probabilities with client confidence so each expert absorbs semantically aligned updates while each client receives a tailored expert mixture."
 figure_concept_caption_zh: "服务器全局专家池与客户端个性化模型通过共享门控网络和双向聚合保持协调。"
 figure_concept_caption_en: "The server expert pool and personalized client models stay coordinated through a shared gate and bidirectional aggregation."
+demo_video: https://lfulian97-bit.github.io/fedcoe-project/static/videos/tmc_fedcoe.mp4
+demo_poster: /assets/images/projects/fedcoe/fedcoe-demo-poster.jpg
+demo_heading_zh: "演示视频"
+demo_heading_en: "Teaser video"
+demo_lead_zh: "FedCoE 维护服务器端的多个独立全局专家，并通过共享门控网络动态建模客户端—专家相关性，在聚合时缓解专家漂移与门控不一致。"
+demo_lead_en: "FedCoE maintains multiple independent global expert models on the server and uses a shared gate to model client–expert correlations during aggregation, reducing expert drift and gating inconsistency."
+demo_caption_zh: "16 秒项目演示视频。"
+demo_caption_en: "16-second project teaser."
 method_zh: "FedCoE 采用两个阶段。预训练阶段在服务器保留的辅助数据集上独立初始化多个全局专家，再以专家置信度产生的软标签训练共享门控网络。联邦优化阶段向客户端分发专家组合，客户端在私有数据上训练并上传模型；服务器在辅助数据集上计算门控概率与客户端预测置信度的外积，得到客户端—专家相关矩阵。行归一化矩阵用于选择性更新全局专家，列归一化矩阵用于把更新后的专家按客户端分布重新组合。共享门控网络周期性微调，维持路由一致性。"
 method_en: "FedCoE has two phases. During pretraining, multiple global experts are initialized on disjoint portions of a server-side auxiliary dataset, and a shared gate is trained with soft labels derived from expert confidence. During federated optimization, clients receive expert mixtures, train on private data, and upload their models. The server computes an outer product of gate probabilities and client prediction confidence on the auxiliary set to form a client–expert correlation matrix. Row-normalized weights selectively update global experts, while column-normalized weights redistribute the updated experts to each client. Periodic gate fine-tuning keeps routing consistent."
 figure_method: /assets/images/projects/fedcoe/weighted_update3.png
